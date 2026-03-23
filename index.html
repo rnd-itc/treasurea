@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>خريطة الكنز | ITC</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0D9488;--teal-dk:#0F766E;--pink:#BE185D;--pink-lt:#F472B6;--blue:#0077B6;--blue-lt:#7DD3FC;--dark:#1a1208;--sea:#0C4A6E;--sand:#FEF3C7;--paper:#FFFBEB;--card:#fff;--text:#422006;--muted:#92400E;--soft:#D6C9A8;--gold:#D97706;--green:#16A34A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;min-height:100%;font-family:'Cairo',sans-serif;background:linear-gradient(170deg,#FEF3C7 0%,#FDE68A 30%,#FBBF24 60%,#F59E0B 100%);color:var(--text);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%23D97706' stroke-width='.3' opacity='.1'/%3E%3C/svg%3E")}
+.app{max-width:540px;margin:0 auto;padding:24px 20px 100px;position:relative;z-index:1}
+.sc{display:none;animation:fadeIn .5s ease}.sc.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1.5px solid var(--soft);padding:6px 16px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:14px}
+.badge.s{color:var(--sea)}.badge.g{color:var(--gold)}.badge.p{color:var(--pink)}
+h1{font-size:clamp(28px,7vw,36px);font-weight:900;line-height:1.35;margin-bottom:10px}
+h1 .s{color:var(--sea)}h1 .g{color:var(--gold)}
+h2{font-size:24px;font-weight:800;line-height:1.4;margin-bottom:8px}
+h2 .s{color:var(--sea)}h2 .g{color:var(--gold)}
+.sub{font-size:17px;color:var(--muted);line-height:1.9}
+.crd{background:var(--card);border:1.5px solid var(--soft);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.crd-t{font-size:14px;font-weight:700;margin-bottom:10px}
+.crd-t.s{color:var(--sea)}.crd-t.g{color:var(--gold)}.crd-t.p{color:var(--pink)}
+.crd p{font-size:16px;line-height:1.9;color:var(--text)}
+.crd strong{color:var(--sea)}.crd em{color:var(--gold);font-style:normal;font-weight:700}
+.btn{display:block;width:100%;padding:16px;border-radius:14px;border:none;font-size:19px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;text-align:center;margin-top:14px}
+.btn:active{transform:scale(.96)}
+.btn-s{background:linear-gradient(135deg,var(--sea),var(--blue));color:#fff;box-shadow:0 6px 24px rgba(12,74,110,.25)}
+.btn-g{background:var(--gold);color:#fff;box-shadow:0 6px 24px rgba(217,119,6,.2)}
+.btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--soft)}
+.center{text-align:center}
+.w-ico{font-size:80px;animation:wave 3s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.why-grid{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.why-item{display:flex;gap:12px;align-items:flex-start}
+.why-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.why-ico.s{background:rgba(12,74,110,.08)}.why-ico.g{background:rgba(217,119,6,.08)}.why-ico.p{background:rgba(190,24,93,.06)}
+.why-txt{flex:1}
+.why-txt b{font-size:16px;color:var(--text);display:block;margin-bottom:2px}
+.why-txt span{font-size:14px;color:var(--muted);line-height:1.7}
+/* Map */
+.map-area{background:linear-gradient(145deg,#0C4A6E 0%,#0369A1 40%,#0284C7 70%,#38BDF8 100%);border-radius:20px;padding:20px;margin-bottom:18px;min-height:180px;position:relative;overflow:hidden;box-shadow:0 6px 28px rgba(12,74,110,.2)}
+.map-area::before{content:'🏴‍☠️ خريطة بيتنا';position:absolute;top:10px;right:14px;font-size:13px;font-weight:700;color:rgba(255,255,255,.35);letter-spacing:.05em}
+.map-waves{position:absolute;bottom:0;left:0;right:0;height:24px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0px,rgba(255,255,255,.02) 15px,rgba(255,255,255,.07) 30px);border-radius:0 0 20px 20px}
+.islands{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;position:relative;z-index:1;padding:10px 0}
+.island{background:rgba(255,255,255,.14);border:2px dashed rgba(255,255,255,.2);border-radius:16px;padding:14px;text-align:center;min-width:110px;flex:1;max-width:48%;backdrop-filter:blur(4px);transition:all .3s;animation:islandPop .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes islandPop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.island.filled{background:rgba(255,255,255,.2);border-style:solid;border-color:rgba(252,211,77,.4)}
+.island-ico{font-size:28px;display:block;margin-bottom:4px}
+.island-name{font-size:15px;font-weight:700;color:#fff}
+.island-desc{font-size:12px;color:rgba(255,255,255,.55);margin-top:2px;line-height:1.5}
+.island-rules{font-size:11px;color:rgba(252,211,77,.7);margin-top:4px;line-height:1.5}
+.island-del{background:rgba(255,255,255,.12);border:none;border-radius:6px;padding:2px 8px;font-size:11px;color:rgba(255,255,255,.45);cursor:pointer;margin-top:4px}
+.map-empty{text-align:center;color:rgba(255,255,255,.35);font-size:17px;padding:30px 0}
+/* Add island */
+.add-section{background:var(--card);border-radius:16px;border:1.5px solid var(--soft);padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.add-label{font-size:16px;font-weight:700;color:var(--sea);margin-bottom:10px}
+.preset-islands{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.preset{background:var(--paper);border:1.5px solid var(--soft);border-radius:12px;padding:10px 14px;font-size:15px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px}
+.preset:active{transform:scale(.95)}
+.preset:hover{border-color:var(--gold);background:#FEF3C7}
+.custom-row{display:flex;gap:8px;align-items:center}
+.ci{padding:10px 14px;border:2px solid var(--soft);border-radius:12px;font-size:16px;font-family:'Cairo',sans-serif;color:var(--text);text-align:right;direction:rtl;background:var(--paper)}
+.ci:focus{outline:none;border-color:var(--gold)}
+.ci::placeholder{color:#D6C9A8}
+.ci-emoji{width:48px;text-align:center;font-size:20px}
+.ci-name{flex:1}
+.ci-add{background:var(--gold);color:#fff;border:none;width:44px;height:44px;border-radius:12px;font-size:22px;font-weight:800;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.ci-add:active{transform:scale(.9)}
+.ci-full{width:100%;margin-top:8px}
+/* Passport */
+.passport{background:linear-gradient(145deg,var(--sea) 0%,#0a3848 100%);border-radius:20px;padding:24px 22px;margin:18px 0;position:relative;overflow:hidden}
+.passport::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(56,189,248,.1),transparent 50%)}
+.pass-title{position:relative;text-align:center;font-size:20px;font-weight:800;color:var(--sand);margin-bottom:4px}
+.pass-sub{position:relative;text-align:center;font-size:14px;color:rgba(255,255,255,.4);margin-bottom:16px}
+.pass-islands{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative}
+.pass-stamp{width:64px;height:64px;border-radius:50%;border:2px solid rgba(252,211,77,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;cursor:pointer;transition:all .3s;background:rgba(255,255,255,.04)}
+.pass-stamp.visited{background:rgba(252,211,77,.12);border-color:rgba(252,211,77,.5)}
+.pass-stamp-name{font-size:8px;color:rgba(255,255,255,.5);margin-top:1px;max-width:60px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Cairo',sans-serif}
+.pass-stamp.visited .pass-stamp-name{color:var(--sand)}
+.tip{background:rgba(12,74,110,.06);border:1px solid rgba(12,74,110,.1);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;color:var(--sea);line-height:1.8;text-align:right}
+.tip strong{color:var(--gold)}
+.parent-tip{background:rgba(190,24,93,.04);border:1px solid rgba(190,24,93,.08);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.pt-title{font-size:14px;font-weight:700;color:var(--pink);margin-bottom:8px}
+.pt-list{display:flex;flex-direction:column;gap:6px}
+.pt-item{font-size:15px;color:var(--text);line-height:1.8;padding-right:16px;position:relative}
+.pt-item::before{content:'•';position:absolute;right:0;color:var(--pink)}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.act{padding:12px 22px;border-radius:12px;font-size:16px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;border:1.5px solid var(--soft);background:var(--card);color:var(--text)}
+.act:active{transform:scale(.96)}
+.act.share{background:var(--sea);color:#fff;border-color:var(--sea)}
+.footer{text-align:center;margin-top:24px;font-size:14px;color:var(--muted);line-height:1.9}
+.footer a{color:var(--sea);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- S0: WELCOME -->
+<div class="sc on" id="s0">
+  <div class="center">
+    <div class="w-ico">🗺️</div>
+    <h1><span class="s">خريطة</span> <span class="g">الكنز</span></h1>
+    <p class="sub">البيت في الطوارئ ليس مجرد مكان — إنه جزيرتنا. كل زاوية تصبح مكاناً له اسم وقواعد ومعنى. نحن نسيطر على هذا الفضاء.</p>
+  </div>
+
+  <div class="crd" style="margin-top:18px">
+    <div class="crd-t g">⭐ لماذا يعمل هذا؟</div>
+    <div class="why-grid">
+      <div class="why-item"><div class="why-ico s">🏠</div><div class="why-txt"><b>تحويل مساحة مرهبة إلى مساحة خاضعة للسيطرة</b><span>البيت في الطوارئ يبدو مغلقاً. عندما <strong>"يرسم"</strong> أفراد العائلة خريطته ويعطون أسماء للزوايا — يصبح مكانهم. <em>السيطرة على المكان = الشعور بالأمان.</em></span></div></div>
+      <div class="why-item"><div class="why-ico g">📍</div><div class="why-txt"><b>التنقل العاطفي بدون كلام</b><span>"أنا ذاهب لجزيرة الهدوء" = أحتاج مساحة. "أنا في جزيرة الأحضان" = أحتاج قُرباً. <strong>المكان الجسدي يتحدث بدل الطفل.</strong></span></div></div>
+      <div class="why-item"><div class="why-ico p">🎮</div><div class="why-txt"><b>لعبة تعمل حتى بدون لعب</b><span>الأطفال الذين يأخذون دور "الربابنة" الذين يتنقلون بين الجزر — ينتقلون من <em>"سلبيين وخائفين"</em> إلى <strong>"فاعلين ويسيطرون"</strong>.</span></div></div>
+    </div>
+  </div>
+
+  <div class="crd">
+    <div class="crd-t s">🏝️ ماذا سنفعل هنا؟</div>
+    <p><strong>١.</strong> سنصنع جزراً — كل زاوية في البيت تصبح مكاناً له اسم ودور وقواعد<br>
+    <strong>٢.</strong> سنحدد تعليمات الإنشاء — ماذا نضع في كل جزيرة فعلياً<br>
+    <strong>٣.</strong> سنصنع جواز سفر الجزر — تسجيل أين زرنا<br>
+    <strong>٤.</strong> سنبني بروتوكول الملاحة — "عندما نحتاج X — نبحر إلى Y"</p>
+  </div>
+
+  <button class="btn btn-s" onclick="go(1)">🗺️ يلا، نرسم الخريطة!</button>
+</div>
+
+<!-- S1: BUILD MAP -->
+<div class="sc" id="s1">
+  <div class="badge s">الخطوة ١: بناء الخريطة</div>
+  <h2>🏴‍☠️ <span class="s">خريطة</span> <span class="g">بيتنا</span></h2>
+  <p class="sub" style="margin-bottom:14px">اختاروا جزراً جاهزة أو اصنعوا خاصتكم. لكل جزيرة — اسم ودور وماذا نفعل فيها.</p>
+
+  <div class="map-area">
+    <div class="map-waves"></div>
+    <div class="islands" id="islands"><div class="map-empty">🌊 البحر فارغ... أضيفوا الجزيرة الأولى!</div></div>
+  </div>
+
+  <div class="add-section">
+    <div class="add-label">🏝️ اختاروا جزيرة جاهزة:</div>
+    <div class="preset-islands" id="presets"></div>
+    <div class="add-label" style="margin-top:14px">✏️ أو اصنعوا جزيرة خاصة:</div>
+    <div class="custom-row">
+      <input class="ci ci-emoji" id="ciEmoji" placeholder="🏝️" maxlength="2">
+      <input class="ci ci-name" id="ciName" placeholder="اسم الجزيرة...">
+      <button class="ci-add" onclick="addCustom()">+</button>
+    </div>
+    <input class="ci ci-full" id="ciDesc" placeholder="ماذا نفعل في هذه الجزيرة؟">
+    <input class="ci ci-full" id="ciRules" placeholder="قاعدة الجزيرة (اختياري)" style="margin-top:6px">
+    <input class="ci ci-full" id="ciSetup" placeholder="ماذا نضع فيها: وسادة، بطانية، رسم..." style="margin-top:6px">
+  </div>
+
+  <button class="btn btn-s" onclick="go(2)">◀ إلى تعليمات الإنشاء وجواز السفر</button>
+  <button class="btn btn-ghost" onclick="go(0)" style="margin-top:8px">◀ رجوع</button>
+</div>
+
+<!-- S2: PROTOCOL + PASSPORT -->
+<div class="sc" id="s2">
+  <div class="badge g">الخطوة ٢: البروتوكول وجواز السفر</div>
+  <h2>🧭 <span class="g">بروتوكول</span> <span class="s">الملاحة</span></h2>
+  <p class="sub" style="margin-bottom:14px">هكذا تعمل الملاحة بين الجزر:</p>
+
+  <div class="crd">
+    <div class="crd-t s">🚢 كيف "نبحر" إلى الجزيرة؟</div>
+    <p><strong>الخطوة ١:</strong> يقول أحد أفراد العائلة "أنا ذاهب إلى..." + اسم الجزيرة.<br>
+    <strong>الخطوة ٢:</strong> الجميع يفهم ما يحتاج — <em>بدون سؤال.</em><br>
+    <strong>الخطوة ٣:</strong> يذهب إلى الزاوية الجسدية المحددة كجزيرة.<br>
+    <strong>الخطوة ٤:</strong> عندما يصبح جاهزاً — يعود ونكمل معاً.</p>
+  </div>
+
+  <div class="crd">
+    <div class="crd-t g">📋 قواعد الملاحة</div>
+    <p>• <strong>يمكن للجميع الإبحار</strong> — طفل، والد، جدة.<br>
+    • <strong>جزيرة فيها شخص — لا ندخل</strong> بدون إذن (إلا جزيرة الأحضان).<br>
+    • <strong>لا توجد جزيرة "سيئة"</strong> — كل مشاعر مقبولة. غضب؟ له جزيرة. حزن؟ له جزيرة.<br>
+    • <strong>الربان/ة</strong> (الوالد/ة) يمكنه إعلان: "الجميع إلى الجزيرة X!" — وعندها نبحر معاً.</p>
+  </div>
+
+  <div class="tip">
+    💡 <strong>تعليمات الإنشاء الجسدي:</strong> جزيرة الهدوء — وسادة وبطانية في زاوية. جزيرة الأحضان — دمية أو وسادة كبيرة. جزيرة الألعاب — أوراق لعب وأقلام. <em>حتى تحديد المكان بشريط لاصق على الأرض يجعله حقيقياً.</em>
+  </div>
+
+  <h2 style="margin-top:20px">🛂 <span class="g">جواز سفر</span> <span class="s">الجزر</span></h2>
+  <p class="sub" style="margin-bottom:14px">اضغطوا على كل جزيرة زرتموها — ستحصل على ختم!</p>
+
+  <div class="passport">
+    <div class="pass-title">🛂 جواز سفر الجزر</div>
+    <div class="pass-sub">اضغطوا لختم كل جزيرة زرتموها</div>
+    <div class="pass-islands" id="passIslands"></div>
+  </div>
+
+  <div class="parent-tip">
+    <div class="pt-title">👩‍👧‍👦 تنبيهات للأهل</div>
+    <div class="pt-list">
+      <div class="pt-item"><strong>أنشئوا الجزر معاً جسدياً.</strong> دعوا الأطفال يرتبون كل زاوية — الاستثمار = الملكية على المكان.</div>
+      <div class="pt-item"><strong>استخدموا لغة الجزر في الوقت الفعلي.</strong> "أظن أنك بحاجة لجزيرة الهدوء" — أفضل من "هدّئ نفسك".</div>
+      <div class="pt-item"><strong>بعد الإنذار — "مجلة الربان":</strong> "أي جزر زرنا؟ ماذا كان هناك؟ ما الذي ساعد أكثر؟"</div>
+      <div class="pt-item"><strong>دعوا الأطفال يخترعون جزراً جديدة</strong> — كلما كانت الخريطة لهم، كلما شعروا بالسيطرة.</div>
+      <div class="pt-item">إذا كان الطفل <strong>دائماً في نفس الجزيرة</strong> (مثلاً جزيرة الهدوء) — انتبهوا. قد يعني ذلك حاجة تستحق الاهتمام.</div>
+    </div>
+  </div>
+
+  <div class="acts">
+    <button class="act share" onclick="shareMap()">📲 حفظ ومشاركة</button>
+    <button class="act" onclick="go(1)">✏️ تعديل</button>
+    <button class="act" onclick="clearMap()">🗑️ خريطة جديدة</button>
+  </div>
+  <div class="footer"><a href="tel:*5486">*5486</a> — مركز الصمود الوطني<br>Israel Trauma Coalition</div>
+</div>
+
+</div>
+
+<script>
+var islands=[];
+var presetList=[
+  {e:'🤫',n:'جزيرة الهدوء',d:'زاوية يُسمح فيها بالصمت — لا أحد يتكلم',r:'قاعدة: صمت تام. فقط أنفاس.',setup:'وسادة، بطانية، سماعات'},
+  {e:'🤗',n:'جزيرة الأحضان',d:'زاوية يأتي إليها كل من يحتاج حضناً',r:'قاعدة: كل من يأتي — يحصل على حضن. دائماً.',setup:'وسادة كبيرة، دمية، بطانية'},
+  {e:'🎮',n:'جزيرة الألعاب',d:'زاوية الألعاب، الرسم، أوراق اللعب',r:'قاعدة: نلعب معاً. لا خاسرين.',setup:'أوراق لعب، ورق، أقلام، ألعاب'},
+  {e:'💪',n:'جزيرة الشجاعة',d:'زاوية نقول فيها جملة شجاعة معاً',r:'قاعدة: كل من يدخل يقول "أنا شجاع/ة لأن..."',setup:'ورقة بجمل الشجاعة على الحائط'},
+  {e:'😂',n:'جزيرة الضحك',d:'زاوية يُسمح فيها فقط بالضحك',r:'قاعدة: لا أمور جدية. فقط نكت وتقليد.',setup:'قائمة نكت، أزياء مرتجلة'},
+  {e:'📖',n:'جزيرة القصص',d:'زاوية نحكي فيها القصص',r:'قاعدة: كل شخص يضيف جملة. القصة لا تنتهي.',setup:'كتاب، ورق للكتابة، مصباح'},
+  {e:'🍫',n:'جزيرة الأكل',d:'زاوية الطعام والشراب',r:'قاعدة: نأكل ببطء ومتعة.',setup:'وجبات خفيفة، ماء، أكواب'},
+  {e:'🌟',n:'جزيرة النجوم',d:'زاوية نتحدث فيها عما سيكون بعد انتهاء الأمر',r:'قاعدة: أشياء إيجابية فقط. ماذا سنفعل عندما ينتهي.',setup:'ورقة "خطط للمستقبل"'},
+  {e:'🎵',n:'جزيرة الموسيقى',d:'زاوية مع سماعات أو غناء مشترك',r:'قاعدة: نغني أو نستمع. لا انتقاد.',setup:'هاتف مع موسيقى، سماعات'},
+  {e:'✉️',n:'جزيرة الرسائل',d:'زاوية نكتب فيها رسائل',r:'قاعدة: نكتب لمن نشتاق إليه — حتى لو لم نرسل.',setup:'أوراق، أقلام، مظاريف'},
+  {e:'🔭',n:'جزيرة الخيال',d:'زاوية نتخيل فيها عوالم أخرى',r:'قاعدة: لا "مستحيل". كل شيء مسموح في الخيال.',setup:'أوراق رسم، ألوان'},
+  {e:'🧘',n:'جزيرة التنفس',d:'زاوية نتنفس فيها ببطء',r:'قاعدة: ٣ أنفاس عميقة قبل الكلام.',setup:'وسادة جلوس، بطانية'}
+];
+
+function go(n){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
+  document.getElementById('s'+n).classList.add('on');
+  window.scrollTo(0,0);
+  if(n===2) buildPassport();
+}
+
+function buildPresets(){
+  var c=document.getElementById('presets');c.innerHTML='';
+  var copy=presetList.slice();
+  for(var x=copy.length-1;x>0;x--){var j=Math.floor(Math.random()*(x+1));var tmp=copy[x];copy[x]=copy[j];copy[j]=tmp;}
+  var picks=copy.slice(0,6);
+  picks.forEach(function(p){
+    var d=document.createElement('div');d.className='preset';
+    d.innerHTML='<span>'+p.e+'</span><span>'+p.n+'</span>';
+    d.addEventListener('click',function(){addIsland(p.e,p.n,p.d,p.r,p.setup);d.style.opacity='.3';d.style.pointerEvents='none';});
+    c.appendChild(d);
+  });
+}
+buildPresets();
+
+function addIsland(emoji,name,desc,rules,setup){
+  islands.push({e:emoji,n:name,d:desc||'',r:rules||'',setup:setup||''});
+  renderMap();
+  if(islands.length%6===0) buildPresets();
+}
+
+function addCustom(){
+  var e=document.getElementById('ciEmoji').value.trim()||'🏝️';
+  var n=document.getElementById('ciName').value.trim();
+  var d=document.getElementById('ciDesc').value.trim();
+  var r=document.getElementById('ciRules').value.trim();
+  var st=document.getElementById('ciSetup').value.trim();
+  if(!n) return;
+  addIsland(e,n,d,r,st);
+  ['ciEmoji','ciName','ciDesc','ciRules','ciSetup'].forEach(function(id){document.getElementById(id).value='';});
+}
+
+function removeIsland(i){islands.splice(i,1);renderMap();}
+
+function renderMap(){
+  var c=document.getElementById('islands');
+  if(!islands.length){c.innerHTML='<div class="map-empty">🌊 البحر فارغ... أضيفوا الجزيرة الأولى!</div>';return;}
+  var html='';
+  islands.forEach(function(isl,i){
+    html+='<div class="island filled">'
+      +'<span class="island-ico">'+isl.e+'</span>'
+      +'<div class="island-name">'+escH(isl.n)+'</div>'
+      +(isl.d?'<div class="island-desc">'+escH(isl.d)+'</div>':'')
+      +(isl.r?'<div class="island-rules">📜 '+escH(isl.r)+'</div>':'')
+      +'<button class="island-del" onclick="removeIsland('+i+')">✕</button>'
+      +'</div>';
+  });
+  c.innerHTML=html;
+}
+
+function buildPassport(){
+  var c=document.getElementById('passIslands');
+  var html='';
+  islands.forEach(function(isl,i){
+    html+='<div class="pass-stamp" id="stamp'+i+'" onclick="toggleStamp('+i+')">'
+      +'<span>'+isl.e+'</span>'
+      +'<span class="pass-stamp-name">'+escH(isl.n)+'</span>'
+      +'</div>';
+  });
+  c.innerHTML=html||'<div style="color:rgba(255,255,255,.35);font-size:15px;text-align:center;width:100%;padding:10px">لا توجد جزر في الخريطة بعد</div>';
+}
+
+function toggleStamp(i){
+  var el=document.getElementById('stamp'+i);
+  if(el) el.classList.toggle('visited');
+}
+
+function clearMap(){
+  islands=[];
+  renderMap();
+  buildPresets();
+  go(1);
+}
+
+function shareMap(){
+  var t='\uFEFF🗺️ خريطة الكنز — بيتنا\nIsrael Trauma Coalition\n\n';
+  islands.forEach(function(isl){
+    t+=isl.e+' '+isl.n+(isl.d?' — '+isl.d:'')+'\n';
+    if(isl.r) t+='   📜 '+isl.r+'\n';
+    if(isl.setup) t+='   🧰 معدات: '+isl.setup+'\n';
+    t+='\n';
+  });
+  t+='🚢 البروتوكول: "أنا ذاهب إلى..." + اسم الجزيرة\n\n📞 *5486 | israeltraumacoalition.org';
+  if(navigator.share){
+    navigator.share({title:'🗺️ خريطة الكنز',text:t}).catch(function(){dl(t);});
+  } else {
+    dl(t);
+  }
+}
+
+function dl(t){
+  var b=new Blob([t],{type:'text/plain;charset=utf-8'});
+  var u=URL.createObjectURL(b);
+  var a=document.createElement('a');
+  a.href=u;a.download='خريطة_الكنز.txt';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(u);
+}
+
+function escH(t){
+  var d=document.createElement('div');d.textContent=t;return d.innerHTML;
+}
+</script>
+</body>
+</html>
